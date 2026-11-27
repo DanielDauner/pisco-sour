@@ -9,6 +9,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch from th
 index.html              the page
 static/css/style.css    styles
 static/img/             logo, teaser figure, video poster, social preview (og.png), icons
+static/pdf/             supplementary material
 static/video/           supplementary video
 static/fonts/           Inter (latin subset, SIL Open Font License, see OFL.txt)
 ```
