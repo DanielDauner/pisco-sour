@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving</title>
+  <meta name="description" content="Pisco Sour is a post-training recipe for end-to-end driving models that mixes on-policy distillation from a privileged RL teacher with human demonstrations.">
+  <link rel="canonical" href="https://danieldauner.github.io/pisco-sour/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving">
+  <meta property="og:description" content="A post-training recipe for end-to-end driving models that mixes on-policy distillation from a privileged RL teacher with human demonstrations.">
+  <meta property="og:url" content="https://danieldauner.github.io/pisco-sour/">
+  <meta property="og:image" content="https://danieldauner.github.io/pisco-sour/static/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="preload" href="static/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-glass" src="static/img/glass.png" width="193" height="280" alt="">
+  <h1><span class="pisco">Pisco</span> <span class="sour">Sour</span></h1>
+  <p class="subtitle">Blending Distillation and Demonstrations<br class="br-wide"> for End-to-End Driving</p>
+
+  <!-- Authors: wrap a name in <a href="..."> to link a homepage. -->
+  <div class="authors">
+    <div class="author-row">
+      <span><a href="https://danieldauner.github.io/">Daniel Dauner</a><sup>1,2,*</sup></span>
+      <span><a href="https://maximilianigl.com/">Maximilian Igl</a><sup>1</sup></span>
+      <span>Peter Karkus<sup>1</sup></span>
+      <span><a href="https://kashyap7x.github.io/">Kashyap Chitta</a><sup>2,3</sup></span>
+      <span>Lan Feng<sup>1,4</sup></span>
+      <span>Yuxiao Chen<sup>1</sup></span>
+    </div>
+    <div class="author-row">
+      <span>Alexander Naumann<sup>1</sup></span>
+      <span>Jef Packer<sup>1</sup></span>
+      <span><a href="https://www.cvlibs.net/">Andreas Geiger</a><sup>2,5</sup></span>
+      <span><a href="https://www.borisivanovic.com/">Boris Ivanovic</a><sup>1</sup></span>
+      <span><a href="https://web.stanford.edu/~pavone/">Marco Pavone</a><sup>1,6</sup></span>
+    </div>
+  </div>
+
+  <div class="affiliations">
+    <span><sup>1</sup>NVIDIA</span>
+    <span><sup>2</sup>KE:SAI</span>
+    <span><sup>3</sup>ELLIS Institute Tübingen</span>
+    <span><sup>4</sup>EPFL</span>
+    <span><sup>5</sup>University of Tübingen, Tübingen AI Center</span>
+    <span><sup>6</sup>Stanford University</span>
+  </div>
+  <p class="note"><sup>*</sup>Work performed in part during an internship at NVIDIA.</p>
+
+  <nav class="links" aria-label="Resources">
+    <!-- Once the arXiv ID exists, replace the next line with:
+         <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX"> ...same icon... Paper</a> -->
+    <span class="btn soon" aria-disabled="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25h-8.5z"/><path d="M9 1.75V5.25h3.5"/></svg>
+      Paper (arXiv, coming soon)
+    </span>
+    <a class="btn" href="#video">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6v10.8L13.5 8z"/></svg>
+      Video
+    </a>
+    <!-- Code button, for a later release:
+    <a class="btn" href="https://github.com/ORG/REPO">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>
+      Code
+    </a> -->
+  </nav>
+</header>
+
+<main>
+  <section id="video">
+    <div class="wrap wide">
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="static/img/poster.jpg">
+          <source src="static/video/pisco_sour.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="static/video/pisco_sour.mp4">Download it</a> instead.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <p>
+        End-to-end driving policies that imitate human driving logs are limited by the state coverage of the
+        recordings, which makes these models prone to compounding errors in closed-loop deployment. Addressing this
+        via closed-loop training, such as reinforcement learning (RL), remains challenging. RL for end-to-end
+        driving requires exploration in costly sensor simulations to optimize a reward function that specifies only
+        a subset of the desired qualities of driving behavior. In this work, we propose Pisco Sour, a post-training
+        recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a
+        privileged RL teacher (Pisco) with human demonstrations (Sour). The teacher is trained with RL in
+        lightweight simulations of bounding boxes and maps, while our distillation in a sensor simulator uses about
+        700× fewer environment interactions than training the teacher. Regularizing the distillation with human
+        demonstrations reduces undesired behaviors that the student would otherwise inherit from the teacher’s
+        limited observation space and reward function. In AlpaSim, Pisco Sour raises the distance driven per
+        infraction of a 68M-parameter TransFuser from 1.7 to 3.1 km and of the 10B-parameter
+        vision-language-action model FlashDrive from 0.9 to 5.6 km. Pisco gives most of the score gain, and Sour
+        restores human driving norms at equal or higher score.
+      </p>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <h2>Overview</h2>
+      <figure>
+        <img src="static/img/teaser.png" width="1608" height="858" loading="lazy"
+             alt="Diagram of Pisco Sour. A student policy drives in an end-to-end simulator and sends its observations to a privileged teacher, which returns a target trajectory. These distillation pairs and human demonstrations are blended, shown as a cocktail glass, into one update of the student.">
+        <figcaption>
+          An end-to-end student policy is rolled out in simulation and plans trajectories from visual observations.
+          At every step, a privileged teacher provides a target trajectory for the student’s current state, based
+          on privileged map and bounding box annotations.
+          <b class="pisco">Pisco:</b> the teacher’s targets are distilled into the student on these on-policy pairs.
+          <b class="sour">Sour:</b> each update also mixes in human demonstrations with the same loss.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="citation">
+    <div class="wrap">
+      <h2>Citation</h2>
+      <div class="bibtex">
+        <button class="copy" type="button" data-copy="bibtex-text">Copy</button>
+<pre id="bibtex-text">@article{Dauner2026ARXIV,
+  title   = {Pisco Sour: Blending Distillation and Demonstrations
+             for End-to-End Driving},
+  author  = {Dauner, Daniel and Igl, Maximilian and Karkus, Peter and Chitta, Kashyap and
+             Feng, Lan and Chen, Yuxiao and Naumann, Alexander and Packer, Jef and
+             Geiger, Andreas and Ivanovic, Boris and Pavone, Marco},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll("button[data-copy]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var text = document.getElementById(button.dataset.copy).textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = "Copy"; }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>
